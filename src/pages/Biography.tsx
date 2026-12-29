@@ -1,9 +1,11 @@
-import { useAppContext } from "@/integrations/context/useAppContext";
 import arabicSrc from "@/assets/videos/arabic.mp4";
 import englishSrc from "@/assets/videos/english.mp4";
+import { useAppStore, useT } from "@/lib/appStore";
 
 export function Biography() {
-  const { T, lang } = useAppContext();
+  const lang = useAppStore((s) => s.lang);
+  const T = useT();
+
   const videoSrc = lang === "en" ? englishSrc : arabicSrc;
   return (
     <section
@@ -39,10 +41,7 @@ export function Biography() {
           {T("biography")
             .split("")
             .map((t, i) => (
-              <span
-                key={i}
-                className={i === 0 ? "font-bold text-9xl!" : ""}
-              >
+              <span key={i} className={i === 0 ? "font-bold text-9xl!" : ""}>
                 {t}
               </span>
             ))}
@@ -58,10 +57,7 @@ export function Biography() {
             playsInline
             preload="metadata"
           >
-            <source
-              src={videoSrc}
-              type="video/mp4"
-            />
+            <source src={videoSrc} type="video/mp4" />
             Your browser does not support the video element.
           </video>
         </div>

@@ -1,8 +1,6 @@
 // import { Button } from "@/components/ui/button";
-// import { useAppContext } from "@/integrations/context/useAppContext";
 
 // export function AppointmentForm() {
-//   const { T } = useAppContext();
 
 //   return (
 //     <div
@@ -22,7 +20,6 @@
 //   );
 // }
 import { Button } from "@/components/ui/button";
-import { useAppContext } from "@/integrations/context/useAppContext";
 import {
   Dialog,
   DialogTrigger,
@@ -41,10 +38,22 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useAppStore, useT } from "@/lib/appStore";
 import { useState } from "react";
+import {
+  CalendarDays,
+  CalendarPlus,
+  Cake,
+  Globe,
+  Phone,
+  Send,
+  StickyNote,
+  User,
+} from "lucide-react";
 
 export function AppointmentForm() {
-  const { T, lang } = useAppContext();
+  const lang = useAppStore((s) => s.lang);
+  const T = useT();
   const [formInfo, setFormInfo] = useState({
     name: "",
     dob: "",
@@ -124,108 +133,168 @@ Notes: ${data.notes || "None"}`;
         lg:justify-center
       "
     >
-      <Dialog
-        open={isOpen}
-        onOpenChange={setIsOpen}
-      >
+      <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogTrigger
           render={
             <Button
               className="
+        group
+        gap-2
         rounded-2xl
+        px-6
+        py-5
         text-xs
+        font-semibold
+        shadow-lg
+        shadow-primary/25
+        transition-all
+        duration-200
+        hover:-translate-y-0.5
+        hover:shadow-xl
+        hover:shadow-primary/35
+        active:translate-y-0
         sm:text-sm
         lg:text-base
       "
             />
           }
         >
+          <CalendarPlus className="size-4 transition-transform duration-200 group-hover:rotate-6 sm:size-5" />
           {T("bookAppointment")}
         </DialogTrigger>
-        <DialogContent className="z-999 mt-15 max-h-150 overflow-y-scroll">
-          <DialogHeader>
-            <DialogTitle>{T("bookAppointment")}</DialogTitle>
-            <DialogDescription>
-              {T("bookAppointmentDescription")}
-            </DialogDescription>
+        <DialogContent className="z-999 mt-8 max-h-[88vh] gap-0 overflow-hidden rounded-3xl border-0 p-0 shadow-2xl ring-1 ring-primary/10 sm:max-w-xl">
+          <DialogHeader className="gap-2 border-b border-primary/10 bg-gradient-to-br from-primary/15 via-primary/5 to-transparent px-6 py-6 text-start">
+            <div className="flex items-center gap-3">
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/25">
+                <CalendarPlus className="size-5" />
+              </div>
+              <div className="space-y-0.5">
+                <DialogTitle className="text-xl font-bold tracking-tight">
+                  {T("bookAppointment")}
+                </DialogTitle>
+                <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
+                  {T("bookAppointmentDescription")}
+                </DialogDescription>
+              </div>
+            </div>
           </DialogHeader>
-          <form onSubmit={submit}>
+          <form
+            onSubmit={submit}
+            className="max-h-[calc(88vh-9rem)] overflow-y-auto px-6 py-6"
+          >
             <FieldSet>
-              <FieldGroup>
-                <Field>
-                  <FieldContent>
-                    <FieldLabel>{T("name")}</FieldLabel>
-                    <Input
-                      required
-                      onChange={(e) =>
-                        setFormInfo({ ...formInfo, name: e.target.value })
-                      }
-                    />
-                  </FieldContent>
-                </Field>
-                <Field>
-                  <FieldContent>
-                    <FieldLabel>{T("dob")} </FieldLabel>
-                    <Input
-                      required
-                      type="date"
-                      onChange={(e) =>
-                        setFormInfo({ ...formInfo, dob: e.target.value })
-                      }
-                    />
-                  </FieldContent>
-                </Field>
-                <Field>
-                  <FieldContent>
-                    <FieldLabel>{T("phoneNumber")} </FieldLabel>
-                    <Input
-                      required
-                      onChange={(e) =>
-                        setFormInfo({
-                          ...formInfo,
-                          phoneNumber: e.target.value,
-                        })
-                      }
-                    />
-                  </FieldContent>
-                </Field>
-                <FieldSeparator />
-                <Field>
-                  <FieldContent>
-                    <FieldLabel>{T("cc")} </FieldLabel>
-                    <Textarea
-                      required
-                      onChange={(e) =>
-                        setFormInfo({ ...formInfo, cc: e.target.value })
-                      }
-                    />
-                  </FieldContent>
-                </Field>
-                <Field>
-                  <FieldContent>
-                    <FieldLabel>{T("doa")} </FieldLabel>
-                    <Input
-                      type="date"
-                      required
-                      onChange={(e) =>
-                        setFormInfo({ ...formInfo, doa: e.target.value })
-                      }
-                    />
-                  </FieldContent>
-                </Field>
-                <FieldSeparator />
-                <Field>
-                  <FieldContent>
-                    <FieldLabel>{T("notes")} </FieldLabel>
-                    <Textarea
-                      onChange={(e) =>
-                        setFormInfo({ ...formInfo, notes: e.target.value })
-                      }
-                    />
-                  </FieldContent>
-                </Field>
+              <FieldGroup className="gap-5">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field>
+                    <FieldContent>
+                      <FieldLabel className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        <User className="size-3.5" />
+                        {T("name")}
+                      </FieldLabel>
+                      <Input
+                        required
+                        className="h-11 rounded-xl bg-background/80 px-3.5 shadow-sm transition-shadow focus-visible:shadow-md"
+                        onChange={(e) =>
+                          setFormInfo({ ...formInfo, name: e.target.value })
+                        }
+                      />
+                    </FieldContent>
+                  </Field>
+                  <Field>
+                    <FieldContent>
+                      <FieldLabel className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        <Cake className="size-3.5" />
+                        {T("dob")}{" "}
+                      </FieldLabel>
+                      <Input
+                        required
+                        type="date"
+                        className="h-11 rounded-xl bg-background/80 px-3.5 shadow-sm transition-shadow focus-visible:shadow-md"
+                        onChange={(e) =>
+                          setFormInfo({ ...formInfo, dob: e.target.value })
+                        }
+                      />
+                    </FieldContent>
+                  </Field>
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field>
+                    <FieldContent>
+                      <FieldLabel className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        <Phone className="size-3.5" />
+                        {T("phoneNumber")}{" "}
+                      </FieldLabel>
+                      <Input
+                        required
+                        inputMode="tel"
+                        className="h-11 rounded-xl bg-background/80 px-3.5 shadow-sm transition-shadow focus-visible:shadow-md"
+                        onChange={(e) =>
+                          setFormInfo({
+                            ...formInfo,
+                            phoneNumber: e.target.value,
+                          })
+                        }
+                      />
+                    </FieldContent>
+                  </Field>
+                  <Field>
+                    <FieldContent>
+                      <FieldLabel className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        <Globe className="size-3.5" />
+                        {T("cc")}{" "}
+                      </FieldLabel>
+                      <Input
+                        required
+                        inputMode="numeric"
+                        className="h-11 rounded-xl bg-background/80 px-3.5 shadow-sm transition-shadow focus-visible:shadow-md"
+                        onChange={(e) =>
+                          setFormInfo({ ...formInfo, cc: e.target.value })
+                        }
+                      />
+                    </FieldContent>
+                  </Field>
+                </div>
+                <FieldSeparator className="my-1" />
+                <div className="rounded-2xl border border-primary/10 bg-primary/5 p-4">
+                  <Field>
+                    <FieldContent>
+                      <FieldLabel className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        <CalendarDays className="size-3.5" />
+                        {T("doa")}{" "}
+                      </FieldLabel>
+                      <Input
+                        type="date"
+                        required
+                        className="h-11 rounded-xl bg-background px-3.5 shadow-sm transition-shadow focus-visible:shadow-md"
+                        onChange={(e) =>
+                          setFormInfo({ ...formInfo, doa: e.target.value })
+                        }
+                      />
+                    </FieldContent>
+                  </Field>
+                  <Field className="mt-4">
+                    <FieldContent>
+                      <FieldLabel className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        <StickyNote className="size-3.5" />
+                        {T("notes")}{" "}
+                      </FieldLabel>
+                      <Textarea
+                        className="min-h-24 rounded-xl bg-background px-3.5 shadow-sm transition-shadow focus-visible:shadow-md"
+                        onChange={(e) =>
+                          setFormInfo({ ...formInfo, notes: e.target.value })
+                        }
+                      />
+                    </FieldContent>
+                  </Field>
+                </div>
               </FieldGroup>
-              <Button type="submit">{T("submit")}</Button>
+              <Button
+                type="submit"
+                className="group mt-5 w-full gap-2 rounded-xl py-5 font-semibold shadow-lg shadow-primary/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/35 active:translate-y-0"
+              >
+                <Send className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                {T("submit")}
+              </Button>
             </FieldSet>
           </form>
         </DialogContent>

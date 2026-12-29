@@ -1,4 +1,3 @@
-// import { useAppContext } from "@/integrations/context/useAppContext";
 // import { Button } from "../ui/button";
 // import { AppointmentForm } from "@/pages/appointmentForm";
 // import { Moon, Sun } from "lucide-react";
@@ -6,7 +5,6 @@
 // import BritishSVG from "@/assets/svgs/Great_Britain.svg?react";
 
 // export function Header() {
-//   const { theme, setTheme, lang, setLang, T } = useAppContext();
 
 //   // return (
 
@@ -147,15 +145,24 @@
 //   );
 // }
 
-import { useAppContext } from "@/integrations/context/useAppContext";
 import { Button } from "../ui/button";
 import { AppointmentForm } from "@/pages/appointmentForm";
 import { Moon, Sun } from "lucide-react";
 import IraqiSVG from "@/assets/svgs/Iraq.svg?react";
 import BritishSVG from "@/assets/svgs/Great_Britain.svg?react";
+import { useAppStore, useT } from "@/lib/appStore";
+import { useShallow } from "zustand/shallow";
 
 export function Header() {
-  const { theme, setTheme, lang, setLang, T } = useAppContext();
+  const { theme, setTheme, lang, setLang } = useAppStore(
+    useShallow((s) => ({
+      theme: s.theme,
+      setTheme: s.setTheme,
+      lang: s.lang,
+      setLang: s.setLang,
+    })),
+  );
+  const T = useT();
 
   return (
     <header

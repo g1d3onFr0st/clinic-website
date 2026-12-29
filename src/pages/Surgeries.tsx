@@ -1,4 +1,3 @@
-import { useAppContext } from "@/integrations/context/useAppContext";
 import { type TranslationsKeys } from "@/lib/consts";
 import {
   Accordion,
@@ -6,10 +5,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useT } from "@/lib/appStore";
 
 export function Surgeries() {
-  const { T } = useAppContext();
-
+  const T = useT();
   return (
     <section
       id="surgeries"
@@ -46,14 +45,11 @@ export function Surgeries() {
           <Accordion>
             {Array.from({ length: 19 }, (_, i) => {
               return (
-                <AccordionItem
-                  key={`s${i + 1}`}
-                  value={`s${i + 1}`}
-                >
-                  <AccordionTrigger>
+                <AccordionItem key={`s${i + 1}`} value={`s${i + 1}`}>
+                  <AccordionTrigger className="text-3xl">
                     {T(`s${i + 1}Name` as TranslationsKeys)}
                   </AccordionTrigger>
-                  <AccordionContent>
+                  <AccordionContent className="text-xl">
                     <p>{T(`s${i + 1}Description` as TranslationsKeys)}</p>
                     {/* <img
                       src={`/images/surgeries/s${i + 1}.png`}

@@ -33,10 +33,10 @@
 
 import imgSrc from "#/assets/images/introduction.webp";
 import drSrc from "#/assets/images/Dr_Samer.webp";
-import { useAppContext } from "@/integrations/context/useAppContext";
+import { useT } from "@/lib/appStore";
 
 export function Introduction() {
-  const { T } = useAppContext();
+  const T = useT();
   return (
     <section
       id="introduction"

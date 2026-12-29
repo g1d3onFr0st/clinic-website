@@ -1,7 +1,7 @@
-import { useAppContext } from "@/integrations/context/useAppContext";
+import { useT } from "@/lib/appStore";
 
 export function Footer() {
-  const { T } = useAppContext();
+  const T = useT();
   return (
     <footer className="flex justify-center items-center">
       <p>{T("footer")}</p>

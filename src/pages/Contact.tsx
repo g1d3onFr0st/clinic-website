@@ -1,9 +1,9 @@
-import { useAppContext } from "@/integrations/context/useAppContext";
+import { useT } from "@/lib/appStore";
 import { CalendarDays, Clock, MapPin, Phone } from "lucide-react";
 import { FaWhatsapp, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 
 export function Contact() {
-  const { T } = useAppContext();
+  const T = useT();
 
   return (
     <section
