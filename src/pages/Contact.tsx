@@ -1,6 +1,7 @@
 import { useT } from "@/lib/appStore";
 import { CalendarDays, Clock, MapPin, Phone } from "lucide-react";
 import { FaWhatsapp, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { motion } from "motion/react";
 
 export function Contact() {
   const T = useT();
@@ -21,12 +22,24 @@ export function Contact() {
       "
     >
       {/* Same section title style */}
-      <h2 className="text-4xl font-bold lg:text-6xl before:w-0">
+      <motion.h2
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="text-4xl font-bold lg:text-6xl before:w-0"
+      >
         {T("contact")}
-      </h2>
+      </motion.h2>
 
       {/* Contact Information */}
-      <div className="flex w-full max-w-xl flex-col">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
+        className="flex w-full max-w-xl flex-col"
+      >
         <div
           className="
     flex items-center gap-5
@@ -229,7 +242,7 @@ export function Contact() {
             <FaLinkedinIn />
           </a>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

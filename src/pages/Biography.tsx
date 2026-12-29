@@ -1,6 +1,7 @@
 import arabicSrc from "@/assets/videos/arabic.mp4";
 import englishSrc from "@/assets/videos/english.mp4";
 import { useAppStore, useT } from "@/lib/appStore";
+import { motion } from "motion/react";
 
 export function Biography() {
   const lang = useAppStore((s) => s.lang);
@@ -22,7 +23,15 @@ export function Biography() {
         dark:bg-zinc-950
       "
     >
-      <h2 className="text-4xl font-bold lg:text-6xl before:w-0 ">{T("bio")}</h2>
+      <motion.h2
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="text-4xl font-bold lg:text-6xl before:w-0 "
+      >
+        {T("bio")}
+      </motion.h2>
 
       <div
         className="
@@ -37,7 +46,13 @@ export function Biography() {
         "
       >
         {/* Biography */}
-        <p className="text-lg leading-8 lg:text-xl lg:leading-9 ">
+        <motion.p
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="text-lg leading-8 lg:text-xl lg:leading-9 "
+        >
           {T("biography")
             .split("")
             .map((t, i) => (
@@ -45,10 +60,16 @@ export function Biography() {
                 {t}
               </span>
             ))}
-        </p>
+        </motion.p>
 
         {/* Video */}
-        <div className="w-full overflow-hidden rounded-2xl shadow-xl">
+        <motion.div
+          initial={{ opacity: 0, x: 40, scale: 0.95 }}
+          whileInView={{ opacity: 1, x: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
+          className="w-full overflow-hidden rounded-2xl shadow-xl"
+        >
           <video
             key={videoSrc}
             className="aspect-video w-full object-cover"
@@ -60,7 +81,7 @@ export function Biography() {
             <source src={videoSrc} type="video/mp4" />
             Your browser does not support the video element.
           </video>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

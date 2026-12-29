@@ -34,6 +34,7 @@
 import imgSrc from "#/assets/images/introduction.webp";
 import drSrc from "#/assets/images/Dr_Samer.webp";
 import { useT } from "@/lib/appStore";
+import { motion } from "motion/react";
 
 export function Introduction() {
   const T = useT();
@@ -63,7 +64,10 @@ export function Introduction() {
       />
 
       {/* Doctor image */}
-      <img
+      <motion.img
+        initial={{ opacity: 0, y: 30, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.9, ease: "easeOut" }}
         className="
           relative
           z-10
@@ -84,7 +88,13 @@ export function Introduction() {
       />
 
       {/* Text */}
-      <div
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
+        }}
         className="
           relative z-20
           flex flex-col
@@ -97,14 +107,50 @@ export function Introduction() {
           lg:gap-12
         "
       >
-        <h1 className="text-5xl font-bold lg:text-6xl">{T("clinicName")}</h1>
+        <motion.h1
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-5xl font-bold lg:text-6xl"
+        >
+          {T("clinicName")}
+        </motion.h1>
 
-        <h2 className="text-5xl lg:text-7xl">{T("drName")}</h2>
+        <motion.h2
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-5xl lg:text-7xl"
+        >
+          {T("drName")}
+        </motion.h2>
 
-        <h2 className="text-2xl lg:text-4xl">{T("specialties")}</h2>
+        <motion.h2
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-2xl lg:text-4xl"
+        >
+          {T("specialties")}
+        </motion.h2>
 
-        <h3 className="text-3xl">{T("certifications")}</h3>
-      </div>
+        <motion.h3
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="text-3xl"
+        >
+          {T("certifications")}
+        </motion.h3>
+      </motion.div>
     </section>
   );
 }

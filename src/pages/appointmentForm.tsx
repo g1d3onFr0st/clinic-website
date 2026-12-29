@@ -40,6 +40,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useAppStore, useT } from "@/lib/appStore";
 import { useState } from "react";
+import { motion } from "motion/react";
 import {
   CalendarDays,
   CalendarPlus,
@@ -117,7 +118,11 @@ Notes: ${data.notes || "None"}`;
     setIsOpen(false);
   }
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
       className="
         col-start-1
         row-start-2
@@ -164,7 +169,12 @@ Notes: ${data.notes || "None"}`;
         </DialogTrigger>
         <DialogContent className="z-999 mt-8 max-h-[88vh] gap-0 overflow-hidden rounded-3xl border-0 p-0 shadow-2xl ring-1 ring-primary/10 sm:max-w-xl">
           <DialogHeader className="gap-2 border-b border-primary/10 bg-gradient-to-br from-primary/15 via-primary/5 to-transparent px-6 py-6 text-start">
-            <div className="flex items-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+              className="flex items-center gap-3"
+            >
               <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg shadow-primary/25">
                 <CalendarPlus className="size-5" />
               </div>
@@ -176,10 +186,13 @@ Notes: ${data.notes || "None"}`;
                   {T("bookAppointmentDescription")}
                 </DialogDescription>
               </div>
-            </div>
+            </motion.div>
           </DialogHeader>
-          <form
+          <motion.form
             onSubmit={submit}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut", delay: 0.08 }}
             className="max-h-[calc(88vh-9rem)] overflow-y-auto px-6 py-6"
           >
             <FieldSet>
@@ -296,9 +309,9 @@ Notes: ${data.notes || "None"}`;
                 {T("submit")}
               </Button>
             </FieldSet>
-          </form>
+          </motion.form>
         </DialogContent>
       </Dialog>
-    </div>
+    </motion.div>
   );
 }

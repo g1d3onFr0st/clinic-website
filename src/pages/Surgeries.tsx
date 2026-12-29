@@ -6,6 +6,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useT } from "@/lib/appStore";
+import { motion } from "motion/react";
 
 export function Surgeries() {
   const T = useT();
@@ -24,9 +25,15 @@ export function Surgeries() {
         dark:bg-zinc-950
       "
     >
-      <h2 className="text-4xl font-bold lg:text-6xl before:w-0 ">
+      <motion.h2
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="text-4xl font-bold lg:text-6xl before:w-0 "
+      >
         {T("surgeries")}
-      </h2>
+      </motion.h2>
 
       <div
         className="
@@ -45,18 +52,30 @@ export function Surgeries() {
           <Accordion>
             {Array.from({ length: 19 }, (_, i) => {
               return (
-                <AccordionItem key={`s${i + 1}`} value={`s${i + 1}`}>
-                  <AccordionTrigger className="text-3xl">
-                    {T(`s${i + 1}Name` as TranslationsKeys)}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-xl">
-                    <p>{T(`s${i + 1}Description` as TranslationsKeys)}</p>
-                    {/* <img
-                      src={`/images/surgeries/s${i + 1}.png`}
-                      alt=""
-                    /> */}
-                  </AccordionContent>
-                </AccordionItem>
+                <motion.div
+                  key={`s${i + 1}`}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{
+                    duration: 0.45,
+                    ease: "easeOut",
+                    delay: Math.min(i * 0.04, 0.4),
+                  }}
+                >
+                  <AccordionItem value={`s${i + 1}`}>
+                    <AccordionTrigger className="text-3xl">
+                      {T(`s${i + 1}Name` as TranslationsKeys)}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-xl">
+                      <p>{T(`s${i + 1}Description` as TranslationsKeys)}</p>
+                      {/* <img
+                        src={`/images/surgeries/s${i + 1}.png`}
+                        alt=""
+                      /> */}
+                    </AccordionContent>
+                  </AccordionItem>
+                </motion.div>
               );
             })}
           </Accordion>
